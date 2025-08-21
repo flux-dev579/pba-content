@@ -2,7 +2,7 @@
 title: State Sharding (Cumulus & Collators)
 description: Cumulus, architecture and function. Part 1/3 of parachains protocol
 duration: 1 hour
-owner: Maciej Zyszkiewicz (Bradley Olson originally)
+owner: Maciej Zyszkiewicz
 ---
 
 # State Sharding
@@ -56,6 +56,8 @@ Our actors here are collators which are parachain nodes and validators which are
 1. Availability: Preserve data.
 1. Approval Checking: Verify correctness.
 1. Disputes: Resolve escalations.
+
+https://eprint.iacr.org/2024/961
 
 </pba-flex>
 
@@ -196,9 +198,9 @@ But data replication is not inherently bad. It is in fact really really good, it
 <pba-col>
   <ul>
     <li>State is split into multiple shards (rollups/parachains)</li>
-    <li>Collators store and manage parachain state</li>
-    <li>Validators do NOT store parachain state</li>
-    <li>Validators only store hashes of parachain state and their runtimes</li>
+    <li>[...]</li>
+    <li>[...]</li>
+    <li>[...]</li>
   </ul>
 </pba-col>
 <pba-col>
@@ -210,9 +212,47 @@ Notes:
 The polkadot network instead of storing it's state in a single monolithic storage decided to split and silo it's storage.
 And this is partially where parachains even come from. Each small silo for a state is their own little blockchain that has it's own sovereign state.
 
-The nodes of each parachain AKA collators are responsible with storing and managing the parachain state. Relay chain validators only store a hash of the parachain state.
+---v
 
-Additionally the relay chain also has some state in it, but the general direction is that we want to minimize the state on the relay chain. The relay chain should be completely transactionless and generally unavailable to the end-users. It is a meta-layer to be used by rollups and people. This initiative is often called the Minimal Relay Chain.
+# State Sharding
+
+<pba-cols>
+<pba-col>
+  <ul>
+    <li>State is split into multiple shards (rollups/parachains)</li>
+    <li>Collators store and manage parachain state</li>
+    <li>[...]</li>
+    <li>[...]</li>
+  </ul>
+</pba-col>
+<pba-col>
+<img style="width: 400px" src="./img/state.drawio.svg" />
+</pba-col>
+</pba-cols>
+
+Notes:
+The nodes of each parachain AKA collators are responsible with storing and managing the parachain state.
+
+---v
+
+# State Sharding
+
+<pba-cols>
+<pba-col>
+  <ul>
+    <li>State is split into multiple shards (rollups/parachains)</li>
+    <li>Collators store and manage parachain state</li>
+    <li>Validators do NOT store parachain state</li>
+    <li>Validators only store hashes of parachain state and their runtimes</li>
+  </ul>
+</pba-col>
+<pba-col>
+<img style="width: 400px" src="./img/state.drawio.svg" />
+</pba-col>
+</pba-cols>
+
+Notes:
+Relay chain validators only store a hash of the parachain state. They do not hold the actual state. But they keep the parachain runtimes as they are well bounded.
 
 ---v
 
@@ -512,9 +552,7 @@ Luckily at least the State transition function is stored on the relay chain. Fro
 </pba-cols>
 
 Notes:
-
-The function `validate_block` needed to interpret all the extra information in a PoV required for validation.
-This extra information is unique to each parachain and opaque to the relay chain.
+So why PVF rather than just STF? THe PVF is a wrapper that exposes one extra function called validate_block. Validated block creates a sandbox envrionment in which it reruns the parablock.
 
 ---v
 
@@ -526,7 +564,7 @@ This extra information is unique to each parachain and opaque to the relay chain
 </div>
 
 Notes:
-The input of the runtime validation process is the PoV, and the function called in the PVF is 'validate_block'. Validate block converts the PoV into necessary inputs on top of which a parachain's STF can be run. The output created is called a CandidateReceipt.
+The input of the runtime validation process is the PoV, and the function called in the PVF is 'validate_block'. Validate block converts the PoV into necessary inputs on top of which a parachain's STF can be run.
 
 ---v
 
@@ -640,7 +678,7 @@ So most teams working on parachains in Polkadot develop their parachain purely i
 Notes:
 We discussed a lot of the responsibilities of collators but those are in fact mostly handled by Cumulus. Cumulus has triggers and hooks for building parachain blocks and it also has the integrations to announce them to the relay chain. Additionally Cumulus follows the relay chain to notice any relay chain forks or to find the new best relay chain head.
 
----v
+---
 
 ## Cumulus and Parachain Runtime Upgrades
 

@@ -1,7 +1,7 @@
 ---
 title: Data Availability (Backing & Availability)
 description: Data Availability Problem, Erasure coding, Data sharding.  Part 2/3 of parachains protocol
-duration: 1h
+duration: 1 hour
 owner: Maciej Zyszkiewicz (Bradley Olson originally)
 ---
 
@@ -340,6 +340,18 @@ I mentioned that authors add a parablock into the relay chain block they are aut
 ---
 
 # Data Availability
+
+Notes:
+Backers accepted the responsibility for the parablock but now there's some more work to be done.
+
+---v
+
+# Data Availability
+
+- No DA
+- Centralised DA
+- Naive DA
+- Polkadot DA
 
 Notes:
 Backers accepted the responsibility for the parablock but now there's some more work to be done.

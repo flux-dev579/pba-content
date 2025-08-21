@@ -60,7 +60,7 @@ The problem is figuring out who gets to produce or author the next relay chain b
 How did Bitcoin solve this problem?
 
 Notes:
-When trying to understand the problem it’s often useful to look at how bitcoin dealt with it. Bitcoin is not perfect but its beauty lies in its simplicity. It’s a minimal viable blockchain.
+When trying to understand a blockchain problem it’s often very useful to look at how bitcoin dealt with it. Bitcoin is not perfect but its beauty lies in its simplicity. It’s a minimal viable blockchain.
 
 ---
 
@@ -103,7 +103,9 @@ This solution is quite sleek because there is no well defined authority list. Th
 
 There are unfortunately some tradeoffs in the PoW design. It’s an endless arms race wasting more hardware and more energy to secure the network. And unfortunately better hardware does not mean that bitcoin gets better performance. Performance capabilities are completely disjoint from the hardware.
 
-There were some alternatives though and one of them was...
+PAUSE
+
+There were some alternatives to PoW though and one of them was...
 
 ---
 
@@ -124,10 +126,6 @@ There were some alternatives though and one of them was...
 Notes:
 Proof of Authority. It was an old alternative to PoW. It was in fact even older than PoW. Instead of playing elaborate games what if we simply chose a set of authorities. Then they might take turns authoring blocks and will perform all the important duties.
 
-This of course comes with huge tradeoffs as it is inherently not decentralized if we just appoint our trusted friends and family.
-
-But this idea of selecting a bounded set of authorities and then working only with them is a useful primitive for later.
-
 ---v
 
 # Proof of Authority
@@ -147,8 +145,6 @@ But this idea of selecting a bounded set of authorities and then working only wi
 </pba-cols>
 
 Notes:
-Proof of Authority. It was an old alternative to PoW. It was in fact even older than PoW. Instead of playing elaborate games what if we simply chose a set of authorities. Then they might take turns authoring blocks and will perform all the important duties.
-
 This of course comes with huge tradeoffs as it is very dependant on how people get added or removed or if there is a super authority that can do it. If yes then this is particularly bad and will inherently suffer from terrible decentralization if we just appoint our trusted friends and family. And in most cases there is a single entity doing the appointing.
 
 But this idea of selecting a bounded set of authorities and then working only with them is a useful primitive for later. Especially if the process is more democratic and representative.
@@ -243,7 +239,7 @@ Slashing is quite interesting because in PoW you could argue there wasnt an expl
   </ul>
 </pba-col>
 <pba-col>
-<img style="width: 400px" src="./assets/staking/slash.png" />
+<img style="width: 400px" src="./assets/staking/scales.png" />
 </pba-col>
 </pba-cols>
 
@@ -272,7 +268,7 @@ PoS also helps with in reducing the impact of economy of scale which generally l
   </ul>
 </pba-col>
 <pba-col>
-<img style="width: 400px" src="./assets/staking/scales.png" />
+<img style="width: 400px" src="./img/actors.png" />
 </pba-col>
 </pba-cols>
 
@@ -304,7 +300,7 @@ That being said there are some approaches and research being done to help with t
 Notes:
 One interesting thing about all proof of stake protocols is that they have a proof of authority embedded in them.
 
-Essentially PoS never directly identifies an individual block author or a single privileged entity. It instead introduces election mechanisms that create a small and well bounded temporary set of authorities. The authorities then gain special privileges and can perform some validator duties in exchange for rewards. So every Proof of Stake eventually leads to a temporary Proof of Authority. Think of that as a temporary representative government like a parlament. They authorities change quite regularly and they all keep each other responsible.
+Essentially PoS never directly identifies an individual block author or a single privileged entity. It instead introduces election mechanisms that create a small and well bounded temporary set of authorities. The authorities then gain special privileges and can perform some validator duties in exchange for rewards. So every Proof of Stake eventually leads to a temporary Proof of Authority. Think of that as a temporary representative government like a parlament. The authorities change quite regularly and they all keep each other responsible.
 
 And in this lecture we are solely focused on the part of selecting the authorities and not what they do after they are selected.
 
@@ -775,7 +771,7 @@ https://nakaflow.io/
 - Minimum stake to join nomination pool 1 DOT
 - Minimum Validator Bond (includes nominations): ~12M DOT
 - Average Staking APY: 8-16%
-- Unbonding Period: 28 days
+- Unbonding Period: 27 days
 
 ---
 

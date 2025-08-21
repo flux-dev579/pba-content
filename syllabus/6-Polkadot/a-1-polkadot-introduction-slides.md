@@ -1,28 +1,48 @@
 ---
-title: Polkadot Re-Introduction
+title: Polkadot Introduction
 description: A high level overview of Polkadot, summary of key parts and an introduction to parachains protocol
-duration: 45 min
+duration: 1 hour
 owner: Maciej Zyszkiewicz
 ---
 
-# Polkadot Re-Introduction
+# Polkadot Introduction
 
 Notes:
 Introduction
 
+Welcome everyone to the second module in this PBA. This module will be centered around the Polkadot protocol, what is today and what it will be in the future.
+
 ---
 
-# Polkadot Re-Introduction
+<img style="width: 800px" src="./assets/execution-sharding/blockchain.drawio.svg" />
+
+Notes:
+Some of you probably have a preconpcetion of what a blockchain is and hopefully the refresher classes at the start of this week solidified it. Bot today and tomorrow we will bo trying to explain how we want from something like this
+
+---
+
+<img style="width: 800px" src="./assets/execution-sharding/polkadot-architecture.svg" />
+
+Notes:
+So something like this. Because this is a much more accurate representation of Polkadot. And believe me or not, this is not just a fully artistic representation. Elements in this diagram actually makes sense to me and hopefuly by the end of this module they will also make sense to you.
+
+---
+
+# Polkadot Introduction
 
 ## Agenda
 
 - Core Tenets
 - Blockchain Landscape Overview
+- Key Polkadot Decisions
 - Actors in the Polkadot Network
 - Core Polkadot Technologies Glossary
 - Polkadot Module Agenda Overview
 
 Notes:
+In this specific lecture we will quickly go through some core values of the Polkadot ecosystem and then we'll try and understand where does Polkadot place within the wide web3 world.
+We will also list all the actors and technologies relevant to the protocol and its current implementation.
+Then we'll have a quick overview of waht else can you expect from me in the upcoming days.
 
 ---
 
@@ -60,7 +80,7 @@ The first one is that Polkadot needs to be accesible which should be apparent wi
 
 Hopefully all of you being here in this room learning about Polkadot is a bit of a proof of our values, that access to the protocol and the knowledge of it should be easily accessible.
 
-Remember that all of you are here on this free course because the world largest DAO, Polkadot OpenGov funds it. The eocystsem tries to make itself as accessible as possible. And spread of knowledge is a core component here.
+Remember that all of you are here on this free course because the world largest DAO, Polkadot OpenGov funds it. The ecosystem tries to make itself as accessible as possible. And spread of knowledge is a core component here.
 
 ---v
 
@@ -77,7 +97,7 @@ Remember that all of you are here on this free course because the world largest 
 - [...]
 
 Notes:
-Polkadot is a ubiquitous computer and every good computer needs to provide some generality. The key pieces to this were supplied by the customizable and programmable substrate/frame chains so something you got to experience in details over the last few weeks. They are fully adjustable state transition machines that can be deployed online. And they will play an intergral role as building blocks for the Polkadot Ecosystem.
+Polkadot is a ubiquitous computer and every good computer needs to provide some generality. The key pieces to this were supplied by the customizable and programmable substrate/frame chains so something you got to experience in details over the last few weeks. They are fully adjustable state transition machines that can be deployed online. And they will play an integral role as building blocks for the Polkadot Ecosystem.
 
 ---v
 
@@ -94,7 +114,7 @@ Polkadot is a ubiquitous computer and every good computer needs to provide some 
 - [...]
 
 Notes:
-Next one is Composability which can be closely married with interoperability. In Polkadot individual parachains are fully coherent and composable within themselves but to interact between the parachain boundaries you need XCM which grants us native bridging beween the chains. All of that allows various sub-ecosystems to thrive together.
+Next one is Composability which can be closely married with interoperability. In Polkadot individual parachains are fully coherent and composable within themselves but to interact between the parachain boundaries you need XCMP which grants us native bridging beween the chains. All of that allows various sub-ecosystems to thrive together.
 
 ---v
 
@@ -112,7 +132,7 @@ Next one is Composability which can be closely married with interoperability. In
 
 Notes:
 
-The goal of the next 2 days will be mainly spent understanding how we achieve that last two tenets: Performance and Resilience.
+The goal of the next 2 days will be mainly spent understanding how we achieve those last two tenets: Performance and Resilience.
 
 Performance is a big one. We all want a bigger variety of applications hosted on blockchain but this cannot be done unless we provide more throughput and lower latency. Just like web2 systems need to scale their architecture we had to innovate and evolve ours. No longer can every validator EXECUTE and STORE everything and for that we will explore how Polkadot is sharded. In fact we will be exploring both STATE SHARDING and EXECUTION SHARDING in the upcoming lectures.
 
@@ -145,11 +165,11 @@ Let's zoom out for a second and remind ourselves how Polkadot overall aims to co
 </pba-cols>
 
 Notes:
-We started with single simple state machine blockchains like Bitcoin. Every node hat to fully sync up and store the state and reexecute all the state transitions. Nevertheless it initially didn't require much hardware and was easy to host so a well diversified networks of nodes quickly arose.
+We started with single simple state machine blockchains like Bitcoin. Every node had to fully sync up and store the state and reexecute all the state transitions. Nevertheless it initially didn't require much hardware and was easy to host so a well diversified networks of nodes quickly arose.
 
 The state transition function was immutable. It was just moving balances left and right so it was all essentially a giant ledger.
 
-And I often here the complaint that blockchains are jsut giant ledgers and it certainly was true in the past. BUt modern blockchains are so so much more than that. They are closer to virtual computers than ledgers.
+And I often hear this critique that blockchains are just that giant ledgers and it certainly was true in the past. BUt modern blockchains are so so much more than that. They are closer to virtual computers than ledgers.
 
 ---v
 
@@ -414,7 +434,450 @@ Additionally Polkadot not only provides a messaging language BUT it also comes w
 Notes:
 In this module we will be mainly focusing on the role of responsibilities of the central nodes. They are the Polkadot validators hosting the Polkadot Relay Chain.
 
-The subnetworks are called parachains, parallel chains -> parachains. And the nodes for parachains are called collators. They are akin to sequencers in other ecosystems and parachains are like rollups or L2 solutions.
+The subnetworks are called parachains, parallel chains -> parachains. And the nodes for parachains are called collators. They are akin to sequencers in other ecosystems and parachains are like rollups or L2 solutions. We sometimes even call parachains cynical rollups.
+
+---v
+
+# Blockchain Landscape
+
+## Sharded Networks - Ethereum (2.0)
+
+Optimistic Rollups & ZK Rollups
+
+<img style="width: 1100px" src="./assets/introduction/rollups.png" />
+
+---v
+
+# Blockchain Landscape
+
+## Sharded Networks - Ethereum (2.0)
+
+( Optimistic Rollups & ZK Rollups ) VS Cynical Rollups
+
+---v
+
+# Blockchain Landscape
+
+## Sharded Networks - Ethereum (2.0)
+
+10 of the top 20 rollups are powered by Polkadot
+
+<img style="width: 500px" src="./assets/introduction/top-rollups.png" />
+
+---
+
+## In one sentence...
+
+> Polkadot’s mission is to provide secure, scalable, and resilient compute infrastructure for applications and services.
+
+Notes:
+
+Note the difference between “decentralization” as a mission vs "resilience".
+
+---v
+
+## The Decisions
+
+What are the core decisions which define Polkadot?
+
+---v
+
+## Sharding
+
+<div class="grid grid-cols-2">
+
+<div>
+
+Polkadot scales primarily by parallelizing execution on separate data shards.
+
+These parallel chains (shards) are called Parachains or Cynical Rollups.
+
+</div>
+
+<div>
+
+<img style="width: 500px;" src="../../assets/img/7-Polkadot/decisions/sharding.svg" />
+
+</div>
+
+</div>
+
+Notes:
+Polkadot scales primarily by parallelizing execution on separate data shards.
+
+These parallel chains (shards) are called Parachains or Cynical Rollups.
+
+And we really really dedicated ourselves to this mission fully. In Polkadot the central relay chain, which is analogous to the ethereum beacon chain is udeally compeltely unavailable for the end users. There should be no transactions there. It's main function is to only secure other shards.
+
+---v
+
+## App-Chains
+
+<div class="grid grid-cols-2">
+
+<div>
+
+<img style="width: 500px;" src="../../assets/img/7-Polkadot/decisions/app-chain.svg" />
+
+</div>
+
+<div>
+
+Another key scaling decision is the choice of heterogeneous shards, allowing for application specific chains.
+
+Specialized solutions for problems are more performant than generalized solutions, as they can incorporate more details about the problem space.
+
+</div>
+
+</div>
+
+---v
+
+## Programmable Runtimes
+
+<div class="grid grid-cols-3">
+
+<div>
+
+<img style="width: 200px;" src="../../assets/img/0-Shared/logo/webassembly-blue.png" />
+<img style="width: 250px;" src="../../assets/img/0-Shared/RISC-V-logo-square.png" />
+
+</div>
+
+<div class="col-span-2">
+
+Programmable Runtimes are the backbone of Polkadot. Fast, safe, and open meta-protocols which powers all of the state transitions of our ecosystem.
+
+It standardizes how chains execute, sandboxes that execution for improved security, and allows teams to build on Polkadot using any language that can be compiled into WASM and soon RISC-V.
+
+</div>
+
+</div>
+
+---v
+
+## On-Chain Runtime & Forkless Upgrades
+
+<div class="grid grid-cols-3">
+
+<div class="col-span-2 text-left">
+
+The Polkadot protocol specification defines a clear separation between the blockchain client and runtime (state transition function).
+
+This is primarily useful to implement the Parachains protocol, but also allows for chains to “forklessly” upgrade their code.
+
+This gives the Polkadot Relay Chain and all connected parachains an evolutionary advantage over others in the blockchain space.
+
+</div>
+
+<div>
+
+<img style="width: 400px;" src="../../assets/img/7-Polkadot/decisions/runtime-upgrade.png" />
+
+</div>
+
+</div>
+
+---v
+
+## Interoperability
+
+<div class="grid grid-cols-2">
+
+<div>
+
+Individual application chains will inherently lack the ability to provide a full suite of optimized solutions for end users.
+
+Interoperability allows parachains to work together to complete, complex end-to-end scenarios.
+
+</div>
+
+<div>
+
+<img style="height: 500px;" src="../../assets/img/7-Polkadot/xcmp-2.svg" />
+
+A visual of XCM Protocol channels between Parachains.
+
+</div>
+
+</div>
+
+---v
+
+## Shared Security
+
+<div class="grid grid-cols-2">
+
+<div>
+
+An often overlooked problem is economic scaling of the entire blockchain ecosystem.
+
+Polkadot is unique in that it provides all connected parachains with the same security guarantees as the Relay Chain itself.
+
+</div>
+
+<div>
+
+<img style="width: 500px" src="../../assets/img/0-Shared/parachains/parachains-transparent.png" />
+
+</div>
+
+</div>
+
+Notes:
+
+Security in proof-of-stake networks depends on economics, so there can only exist a limited amount of security in the world because economic value is, by definition, limited. As the number of blockchains increases due to scaling issues on single chains, their economic value — and therefore their security — gets spread out over multiple chains, leaving each one weaker than before.
+
+Polkadot introduces a shared security model so that chains can interact with others while knowing full well that their interlocutors have the same security guarantees as their own chain. Bridge-based solutions — where each chain handles its own security — force the receiver to trust the sender. Polkadot’s security model provides the necessary guarantees to make cross-chain messages meaningful without trusting the security of the sender.
+
+---v
+
+## Trust-Free Interactions
+
+<div class="grid grid-cols-3">
+
+<div>
+
+<img style="height: 500px;" src="../../assets/img/7-Polkadot/xcmp-finalization.svg" />
+
+</div>
+
+<div class="col-span-2 text-left">
+
+A key result of shared security through the Relay Chain is that it keeps track of the state of all parachains and keeps them in lock step.
+
+That means blocks which are finalized on Polkadot imply **finalization of all interactions** between all parachains at the same height.
+
+So, shared security not only secures the individual chains, but the interactions between chains too.
+
+</div>
+
+</div>
+
+---v
+
+## Execution Cores
+
+Polkadot's Shared Security is powered through the creation and allocation of execution cores.
+
+<img style="width: 1000px;" src="../../assets/img/7-Polkadot/decisions/exotic-scheduling.png" />
+
+Execution cores provide compute-as-a-service, and are designed to work with any kind of consensus system.
+
+---v
+
+## Light Client First Mentality
+
+<div class="text-left">
+
+Polkadot has a strong belief that light clients are a necessary component for a Web3 future. It has been uncompromising in enabling first class light client support as a primary part of its development process:
+
+- In-Browser Wasm Client (Substrate Connect)
+  - Wasm state transition function too!
+- Consensus data integrated into block headers
+- Merkle Tries and other LC compatible data structures
+- Maximizing statically known metadata to offset reliance on full nodes.
+
+</div>
+
+---v
+
+## On-Chain Governance
+
+<div class="grid grid-cols-3">
+
+<div class="col-span-2 text-left">
+
+Polkadot and its parachains need to change over time to stay relevant, and the network was designed from the beginning to have a transparent and sophisticated process to not only approve or reject changes but also **enact them automatically**.
+
+- Governance decisions can literally change the underlying code of the chain (since it is on-chain).
+- 50% of the total stake in the system should be able to control the future of the system.
+
+</div>
+
+<div>
+
+<img style="width: 400px;" src="../../assets/img/7-Polkadot/decisions/voting.svg" />
+
+</div>
+
+</div>
+
+---v
+
+## On-Chain Treasury
+
+<div class="grid grid-cols-2">
+
+<div class="text-left">
+
+Polkadot has designed at its core a self-funded treasury pool to incentivize the development and evolution of the protocol.
+
+It is entirely controlled on-chain by the governance system of Polkadot, which means that it is immune to the regulations which would normally be imposed to centralized entities.
+
+</div>
+
+<div>
+
+<img style="width: 600px;" src="../../assets/img/7-Polkadot/decisions/treasury.svg" />
+
+</div>
+
+</div>
+
+---
+
+# Core Technologies of Polkadot
+
+Notes:
+Now that we enumerated all the actors it's time for more lists. You all already worked a bunch with various technologies that are foundational to Polkadot but I wanted to make a short glossary of the key pieces. So what core technologies used to power Polkadot today?
+
+---v
+
+# Core Technologies of Polkadot
+
+1. Framework: Substrate
+1. VM: WASM/PolkaVM
+1. Governance: OpenGov
+1. [...]
+1. [...]
+1. [...]
+1. [...]
+1. [...]
+1. [...]
+
+Notes:
+Some of them you are already very familiar with. Substrate is our framework for building modular blockchains and WASM is the go-to runtime featured in Substrate. Substrate and Wasm together gives us fully coherent and proggrammable blockchains to play with.
+
+Governance which was already discussed at depth is for the evolutions of the system. Runtimes can be changed over time and system parameters can be adjusted. Governance is also crucial for rescue operations in emergency situations.
+
+---v
+
+# Core Technologies of Polkadot
+
+1. Framework: Substrate
+1. VM: WASM/PolkaVM
+1. Governance: OpenGov
+1. Authority: Nominated Proof of Stake
+1. [...]
+1. [...]
+1. [...]
+1. [...]
+1. [...]
+
+Notes:
+Then we have something a bit newer. The authority modules which essentialy need to decide who gets to be in the temporary priviliged set of relay chain validator nodes running the show. We are using a Nominated Proof of Stake system and we'll dive into it in the next lecture. It's a more energy efficient alternative to Proof of Work, and a more democratic one than Proof of Authority.
+
+---v
+
+# Core Technologies of Polkadot
+
+1. Framework: Substrate
+1. VM: WASM/PolkaVM
+1. Governance: OpenGov
+1. Authority: Nominated Proof of Stake
+1. Block Production: BABE/SASSAFRAS
+1. [...]
+1. [...]
+1. [...]
+1. [...]
+
+Notes:
+Next is block production. Once NPoS selected us some relay chain validator then we need to figure out between them who makes the next block. And Polkadot Relay Chain is just a substrate blockchain in the end. Someone needs to author the relay chain Block and this is where BABE comes in.
+
+In future we will be transition to a newer variant called Sassafras but we will cover that in the Block Production lectures.
+
+---v
+
+# Core Technologies of Polkadot
+
+1. Framework: Substrate
+1. VM: WASM/PolkaVM
+1. Governance: OpenGov
+1. Authority: Nominated Proof of Stake
+1. Block Production: BABE/SASSAFRAS
+1. Sharding: ELVES
+1. [...]
+1. [...]
+1. [...]
+
+Notes:
+Then we have ELVES. This part was often called parachains protocol in the past. Elves describe a sharding strategy of Polkadot. That includes both state and execution sharding. This is the polkadot secret sauce. Whihout it parachains woudlnt exist. And this is also my main area of expertise.
+
+---v
+
+# Core Technologies of Polkadot
+
+1. Framework: Substrate
+1. VM: WASM/PolkaVM
+1. Governance: OpenGov
+1. Authority: Nominated Proof of Stake
+1. Block Production: BABE/SASSAFRAS
+1. Sharding: ELVES
+1. Shard Interoperability: XCMP + XCM
+1. [...]
+1. [...]
+
+Notes:
+But to provide at least some coherency between the shards we need out interoperability tools. Those are XCMP which is the protocol that moves the messages around and XCM which is the language of the moved messages. XCMP is often being worked on in my team while XCM is mainly Cisco's domain. They are very different things.
+
+---v
+
+# Core Technologies of Polkadot
+
+1. Framework: Substrate
+1. VM: WASM/PolkaVM
+1. Governance: OpenGov
+1. Authority: Nominated Proof of Stake
+1. Block Production: BABE/SASSAFRAS
+1. Sharding: ELVES
+1. Shard Interoperability: XCMP + XCM
+1. Finality: GRANDPA, BEEFY
+1. [...]
+
+Notes:
+And finally, no pun intended we have our finality gadgets. They will be cherry on top where we can make a block canonical and irreversible. The main one here is GRANDPA but BEEFY also plays a role I will cover later.
+
+---v
+
+# Core Technologies of Polkadot
+
+1. Framework: Substrate
+1. VM: WASM/PolkaVM
+1. Governance: OpenGov
+1. Authority: Nominated Proof of Stake
+1. Block Production: BABE/SASSAFRAS
+1. Sharding: ELVES
+1. Shard Interoperability: XCMP + XCM
+1. Finality: GRANDPA, BEEFY
+1. Scheduling: Agile Coretime
+
+Notes:
+And one extra things is Polkadot Core Scheduling mechanism, this is essentially like gas in ethereum. It's the way to schedule work and distribute the resources that Polkadot provides.
+
+---v
+
+# Core Technologies of Polkadot
+
+1. Framework: Substrate
+1. VM: WASM/PolkaVM
+1. Governance: OpenGov
+1. Authority: Nominated Proof of Stake
+1. Block Production: BABE/SASSAFRAS
+1. Sharding: ELVES
+1. Shard Interoperability: XCMP + XCM
+1. Finality: GRANDPA, BEEFY
+1. Scheduling: Agile Coretime
+1. Database: RocksDB
+1. Encoding: SCALE
+1. Networking: LibP2P/LiteP2P
+1. APIs: Polkadot.JS / Polkadot API (PAPI)
+1. Smart Contracts: Ink! / Solidity
+
+Notes:
+This isn't a comprehensive list of all the technologies but there are some more generic ones in the backend connected to databases, networking and encoding like RocksDB, SCALE, and LibP2P.
+
+I know I know it's quite a lot. And truth be told I dont know of a single person that has true expertise in all of those technologies. It's ahuge codebase and people specialize but having at least surface level understanding of all the pieces goes a long way.
 
 ---
 
@@ -481,168 +944,25 @@ For every lecture or subprotocol we'll be discussing I will try and provide a ge
 
 ---
 
-# Core Technologies of Polkadot
-
-Notes:
-Now that we enumerated all the actors it's time for more lists. You all already worked a bunch with various technologies that are foundational to Polkadot but I wanted to make a short glossary of the key pieces. So what core technologies used to power Polkadot today?
-
----v
-
-# Core Technologies of Polkadot
-
-1. Framework: Substrate
-1. VM: WASM/PolkaVM
-1. Governance: OpenGov
-1. [...]
-1. [...]
-1. [...]
-1. [...]
-1. [...]
-1. [...]
-
-Notes:
-Some of them you are already very familiar with. Substrate is our framework for building modular blockchains and WASM is the go-to runtime featured in Substrate. Substrate and Wasm together gives us monolithic and proggrammable blockchains to play with.
-
-Governance which was already discussed at depth is for the evolutions of the system. Runtimes can be changed over time and system parameters can be adjusted. Governance is also crucial for rescue operations in emergency situations.
-
----v
-
-# Core Technologies of Polkadot
-
-1. Framework: Substrate
-1. VM: WASM/PolkaVM
-1. Governance: OpenGov
-1. Authority: Nominated Proof of Stake
-1. [...]
-1. [...]
-1. [...]
-1. [...]
-1. [...]
-
-Notes:
-Then we have something a bit newer. The authority modules which essentialy need to decide who gets to be in the temporary priviliged set of relay chain validator nodes running the show. We are using a Nominated Proof of Stake system and we'll dive into it in the next lecture. It's a more energy efficient alternative to Proof of Work, and a more democratic one than Proof of Authority.
-
----v
-
-# Core Technologies of Polkadot
-
-1. Framework: Substrate
-1. VM: WASM/PolkaVM
-1. Governance: OpenGov
-1. Authority: Nominated Proof of Stake
-1. Block Production: BABE/SASSAFRAS
-1. [...]
-1. [...]
-1. [...]
-1. [...]
-
-Notes:
-Next is block production. Once NPoS selected us some relay chain validator then we need to figure out between them who makes the next block. And Polkadot Relay Chain is just a substrate blockchain in the end. Someone needs to author the relay chain Block and this is where BABE comes in.
-
-In future we will be transition to a newer variant called Sassafras but we will cover that in the Block Production lectures.
-
----v
-
-# Core Technologies of Polkadot
-
-1. Framework: Substrate
-1. VM: WASM/PolkaVM
-1. Governance: OpenGov
-1. Authority: Nominated Proof of Stake
-1. Block Production: BABE/SASSAFRAS
-1. Sharding: ELVES
-1. [...]
-1. [...]
-1. [...]
-
-Notes:
-
----v
-
-# Core Technologies of Polkadot
-
-1. Framework: Substrate
-1. VM: WASM/PolkaVM
-1. Governance: OpenGov
-1. Authority: Nominated Proof of Stake
-1. Block Production: BABE/SASSAFRAS
-1. Sharding: ELVES
-1. Shard Interoperability: XCMP + XCM
-1. [...]
-1. [...]
-
-Notes:
-
----v
-
-# Core Technologies of Polkadot
-
-1. Framework: Substrate
-1. VM: WASM/PolkaVM
-1. Governance: OpenGov
-1. Authority: Nominated Proof of Stake
-1. Block Production: BABE/SASSAFRAS
-1. Sharding: ELVES
-1. Shard Interoperability: XCMP + XCM
-1. Finality: GRANDPA, BEEFY
-1. [...]
-
-Notes:
-
----v
-
-# Core Technologies of Polkadot
-
-1. Framework: Substrate
-1. VM: WASM/PolkaVM
-1. Governance: OpenGov
-1. Authority: Nominated Proof of Stake
-1. Block Production: BABE/SASSAFRAS
-1. Sharding: ELVES
-1. Shard Interoperability: XCMP + XCM
-1. Finality: GRANDPA, BEEFY
-1. Scheduling: CoreTime
-
-Notes:
-
----v
-
-# Core Technologies of Polkadot
-
-1. Framework: Substrate
-1. VM: WASM/PolkaVM
-1. Governance: OpenGov
-1. Authority: Nominated Proof of Stake
-1. Block Production: BABE/SASSAFRAS
-1. Sharding: ELVES
-1. Shard Interoperability: XCMP + XCM
-1. Finality: GRANDPA, BEEFY
-1. Scheduling: CoreTime
-1. Database: RocksDB
-1. Encoding: SCALE
-1. Networking: LibP2P/LiteP2P
-
-Notes:
-This isn't a comprehensive list of all the technologies but there are some more generic ones in the backend connected to databases, networking and encoding like RocksDB, SCALE, and LibP2P.
-
----
-
 # Polkadot Module Agenda
 
-1. Re-Introduction
-1. Staking
+1. Polkadot Introduction
 1. Block Production
 1. State Sharding
 1. Data Availability
 1. Execution Sharding
+1. Polkadot SDK & Tools Workshop
 1. Confirmations and Finality
-1. Scheduling
-1. JAM & Future
+1. Staking
+1. Agile Coretime
+1. Polkadot Cloud and Hub
+1. Polkadot Ecosystem and Economy
+1. Quiz + Zombienet Workshop
 
 Notes:
-Now it's time to have a generak overview of the topics and lectures I have planned specifically for this module.
+Now it's time to have a general overview of the topics and lectures I have planned specifically for this module.
 
-We will be primarily covering the relay chain protocol aspects. You can think of the relay chain protocol as a big game. Staking is what selects the player for the game. Block production is who gets to make the next move. All the other lectures are trying to explain the rules of them game. To be precise the next ext three lectures of State Sharding, Data Availability and Execution Sharding are all parts of the ELVES protocol. This is how Polkadot scales and guarantees shared security to its rollups.
+We will be primarily covering the relay chain protocol aspects. You can think of the relay chain protocol as a big game. Staking is what selects the player for the game. Block production is who gets to make the next move. All the other lectures are trying to explain the rules of them game. To be precise the next three lectures of State Sharding, Data Availability and Execution Sharding are all parts of the ELVES protocol. This is how Polkadot scales and guarantees shared security to its rollups.
 
 Finality is a bonus rule to the game that gives us a lot of new features. And scheduling is just some organizational janitorial stuff.
 
@@ -676,7 +996,7 @@ now let's give a short disclaimer about JAM. I am not focusing on it but it's wo
 
 JAM is a further generalization and abstraction of Polkadot.
 
-JAM can do everything the current Polkadot Relay Chain can and more stuff on top of it.slightly different. That means that whatever Polkadot does now will still be very relevant in JAM.
+JAM can do everything the current Polkadot Relay Chain can and more stuff on top of it. That means that whatever Polkadot does now will still be very relevant in JAM.
 
 Notes:
 JAM was proposed as a potential next step for the Polkadot Network. Generally think of it as a generalization of the protocol. JAM can do everything the current Polkadot Relay Chain can and more stuff on top of it.

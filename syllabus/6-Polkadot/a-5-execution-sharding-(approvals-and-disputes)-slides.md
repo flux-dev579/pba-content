@@ -1,7 +1,7 @@
 ---
 title: Execution Sharding (Approvals & Disputes)
 description: Details about the Approval-Voting and Disputes systems and how they work together to provide secure execution sharding in Polkadot through the means of escalation. Part 3/3 of ELVES
-duration: 60 minutes
+duration: 1 hour
 owner: Maaciej Zyszkiewicz
 ---
 

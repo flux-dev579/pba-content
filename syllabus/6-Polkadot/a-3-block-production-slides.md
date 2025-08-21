@@ -1,7 +1,7 @@
 ---
 title: Polkadot Block Production
 description: Authoring restrictions related to consensus
-duration: 30min
+duration: 1 hour
 owner: Maciej Zyszkiewicz (Joshy originally)
 ---
 
@@ -20,7 +20,7 @@ In this lecture we’ll be covering what is block authoring as well as how it in
 
 - AURA
 
-- GRANDPA
+- BABE
 
 - Safrole
 
@@ -43,7 +43,7 @@ In this lecture we’ll be covering what is block authoring as well as how it in
 - Leader election problem
 - Most fundemental validator/miner duty
 - Leads to extending the blockchain
-- Unthrottled block authoring would like to a fork chaos
+- Unthrottled block authoring would lead to a fork chaos
 
 Notes:
 First we are gonna start with a quick overview. Block authoring is the most primitive and fundemental validaot responsibility there is.
@@ -66,7 +66,9 @@ We will not be focusing on proof of work or simillar authoring mechanisms on thi
 - All validators have stake exposure
 
 Notes:
-As one of the prerequisite the staking system already yielded us a small bounded set of authorities and the job of the block authoring module is to further narrow it down into individual block authoring spaced over time.
+As one of the prerequisite we have a bounded set of validators. This is given to use by the staking submodule we will explore tomorrow. FOr now we take it for granted.
+
+So the staking system already yielded us a small bounded set of authorities and the job of the block authoring module is to further narrow it down into individual block authoring spaced over time.
 
 Additionally all the validators have something at stake. We can leverage that stake to potentially punish them and reward them proportionally.
 
@@ -126,7 +128,7 @@ To slow down production we introduce the idea of a timeslot. Timeslot correspond
 
 Notes:
 Timeslots are then further grouped into bigger time slices. For instance 4h which are used to schedule validator duties other than block authoring.
-Reminder that elections happe every 24h, so every day our validator set can drastically change.
+Staking elections happen every 24h, so every day our validator set can drastically change.
 
 ---
 
@@ -198,10 +200,6 @@ And this is where BABE comes in. Babe stands for Blind Assignment for Block Exte
   <ul>
     <li>One VRF output per validator per slot</li>
     <li>Outputs are kept hidden</li>
-    <li>If the output is below a set threshold: </li>
-      <ul>
-    <li>publish output to claim the slot</li>
-    <li>author the corresponding block</li>
   </ul>
   </ul>
 </pba-col>
@@ -212,7 +210,30 @@ And this is where BABE comes in. Babe stands for Blind Assignment for Block Exte
 
 Notes:
 BABE uses VRFs to achieve its blind assignment. I hope that you all remember what are verifiable random functions. They are random generators where you usually use some entropy context and your private key to generate some outputs which are later verifiable with your corresponding public key. A very useful primitive.
+---v
 
+# Block Production
+
+## BABE
+
+<pba-cols>
+<pba-col>
+  <ul>
+    <li>One VRF output per validator per slot</li>
+    <li>Outputs are kept hidden</li>
+    <li>If the output is below a set threshold: </li>
+      <ul>
+    <li>publish output to claim the slot</li>
+    <li>author the corresponding block</li>
+  </ul>
+  </ul>
+</pba-col>
+<pba-col>
+<img style="width: 400px" src="./img/babe_1.drawio.svg" />
+</pba-col>
+</pba-cols>
+
+Notes:
 So in Babe every validator generates a VRF output for every slot they see in the future. But they keep those outputs hidden. Then if their random number is below a specific constant threshold it means that they will be able to publish their number and claim the slow to author a block.
 
 Untill you publish your result and prove it noone else knew you would win. This makes it so the attackers don;t even know who to DDoS.
@@ -232,7 +253,7 @@ This is exactly like Proof of Work whre they are looking for a small hash, but i
   </ul>
 </pba-col>
 <pba-col>
-<img style="width: 400px" src="./img/vrf.png" />
+<img style="width: 400px" src="./img/babe_1.drawio.svg" />
 </pba-col>
 </pba-cols>
 
@@ -249,18 +270,38 @@ Does anyone see an obvious issue with this approach of rolling the dice and clai
 <pba-col>
     <b>Any problems with that approach?</b>
   <ul>
-    <li>Sometimes two validators can claim the same slot</li>
     <li>Sometimes no validators claim the slot</li>
+    <li>[...]</li>
   </ul>
 </pba-col>
 <pba-col>
-<img style="width: 400px" src="./img/vrf.png" />
+<img style="width: 400px" src="./img/babe_3.drawio.svg" />
 </pba-col>
 </pba-cols>
 
 Notes:
 The main problem is that sometimes simply no validator will get a random value below the threshold. This would cause the blockchain to skip a slot which is very undesirable. We want a nice and consistent block time.
 
+---v
+
+# Block Production
+
+## BABE
+
+<pba-cols>
+<pba-col>
+    <b>Any problems with that approach?</b>
+  <ul>
+    <li>Sometimes no validators claim the slot</li>
+    <li>Sometimes two validators can claim the same slot</li>
+  </ul>
+</pba-col>
+<pba-col>
+<img style="width: 400px" src="./img/babe_2.drawio.svg" />
+</pba-col>
+</pba-cols>
+
+Notes:
 And on top of that it is possible that sometimes we will get multiple validators claiming a slot if many of them got lucky. This would in turn cause a fork. We can deal with them in the long run but they waste a lot of computation and add extra complexity.
 
 ---v
@@ -309,6 +350,53 @@ And finally we can take a look at the newest iteration of the block authoring me
 - Reduce the reliance on AURA
 - Keep complete privacy for ALL block authors
 
+---v
+
+# Block Production
+
+## Safrole
+
+<img style="width: 400px" src="./img/babe_1.drawio.svg" />
+
+---v
+
+# Block Production
+
+## Safrole
+
+<img style="width: 400px" src="./img/safrole_t.drawio.svg" />
+
+---v
+
+# Block Production
+
+## Safrole
+
+<img style="width: 400px" src="./img/safrole.drawio.svg" />
+
+---v
+
+# Block Production
+
+## Safrole
+
+Two main difficulties:
+
+- When ordering them tickets need to be anonymous
+- When ordering tickets they need to be validated
+
+How can they be both validated and anonymous?
+
+---v
+
+# Block Production
+
+## Safrole
+
+- Mixnets obfuscate the origin of a ticket
+- Ring VRFs prove that it belongs to A validator but not which
+- Owner validator can identify when claiming the slot
+
 ---
 
 # Block Production
@@ -332,3 +420,7 @@ An our case equivocation will be strickly referring to giving conflicting statem
 The same malicious behaviour can be done by block authors. An author can technically claim as slot and then author multiple blocks and try to double spend. Other nodes will be importing the blocks and if they detect two blocks from the same author on the same slot they will report him for equivocation. This is very easily provable as long as we have access to the two different blocks.
 
 This proof be permisionlessly provided on chain and will be verified and then trigger slashes to the offending validators.
+
+---
+
+# Questions

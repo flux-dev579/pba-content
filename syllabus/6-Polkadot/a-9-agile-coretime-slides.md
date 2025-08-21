@@ -68,12 +68,12 @@ First let’s zoom out and look at the Polkadot protocol. What does it actually 
 
 # The Product of Polkadot
 
-## Blockspace
+## Coretime
 
 <img style="width: 500px" src="./assets/coretime/blockspace.png"/>
 
 Notes:
-It is blockspace! Blockspace is the data that we guarantee consensus on and provide availability for. And not only is it blockspace, it is high quality blockspace.
+It is coretime! Coretime is a combination of compute and IO that we guarantee consensus on within the system. And not only is it some computation, it is highly secured computation.
 The quality is referring to how confidence in it being secure and live, it needs to be durable system that stood the test of time.
 
 ---v
@@ -84,44 +84,30 @@ The quality is referring to how confidence in it being secure and live, it needs
 
 <img style="width: 500px" src="./assets/coretime/polkadot-architecture.svg"/>
 
-Sharding allows us to produce more blockspace with the same resources
+Sharding allows us to provide more coretime with the same resources
 
 Notes:
-And because Polkadot is effectively sharded it can validate in parallel producing plenty of blockspace.
+And because Polkadot is effectively sharded it can validate in parallel producing plenty of secure computation.
 
 ---v
 
 # The Product of Polkadot
 
-## Blockspace vs Coretime
-
-They are two sides of the same coin. Execution cores enable sharding and they create the highly valuable high quality blockspace.
-
-> (Secure) blockspace is the resource Polkadot provides, which is measured in and allocated through coretime.
-
-Notes:
-There are some caveats to it, but generally coretime and blockspace are very highly coupled in Polkadot. The more coretime you have the more blockspace you gain out of it.
-Coretime is presenting a more execution based perspective and blockspace paints it in a data oriented way.
-
----v
-
-# The Product of Polkadot
-
-## Pricing blockspace
+## Pricing coretime
 
 <img style="width: 300px" src="./assets/coretime/tokens.png"/>
 
-Blockspace needs to be priced and distributed to those that need it.
+Coretime needs to be priced and distributed to those that need it.
 
 Notes:
-But for this blockspace to be utilized we need to find appropriate clients and sell it to them. Generally sovereign and usually commercial parachains were the main consumers of blockspace so in what form was it sold and how were they acquiring it?.
+But for this coretime to be utilized we need to find appropriate clients and sell it to them. Generally sovereign and usually commercial parachains were the main consumers of coretime so in what form was it sold and how were they acquiring it?.
 
 ---
 
 # Parachain Leases
 
 Notes:
-Originally blockspace was sold in the form of leases.
+Originally coretime was sold in the form of leases.
 
 ---v
 
@@ -134,7 +120,7 @@ A core is able to validate a single block every 6s and leases were practically a
 <img  src="./assets/coretime/para.svg"/>
 
 Note:
-This design was very strictly defining the amount and frequency of the blockspace being sold. Teams could only buy the right to validate a single block every 6s for up to 2 years. That is committing to roughly 175 000 blocks! We called that commitment a lease. And most parachains to this day still operate on those leases.
+This design was very strictly defining the amount and frequency of the coretime being sold. Teams could only buy the right to validate a single block every 6s for up to 2 years. That is committing to roughly 175 000 blocks! We called that commitment a lease.
 
 ---v
 
@@ -191,136 +177,9 @@ In reality teams could opt for a bit of a shorter time than two years but histor
 
 ---v
 
-# Parachain Leases
-
-## Slot Auctions
-
-Leases are acquired on candle auction called Slot Auctions
-
-Notes:
-So now we know what is being sold so how was it sold? Every once in a while when an execution core was unscheduled it was being put up to a slot auction. A slot auction aimed to find a parachain that would occupy it for the next two years. The auction was a candle auction for those that remember how they work. Anyone wants to quickly remind us?
-
----v
-
-# Parachain Leases
-
-## Slot Auctions
-
-<img  src="./assets/coretime/slot_auctions.png"/>
-
-Notes:
-The auctions required huge amounts of DOT tokens. Often millions of dollars. So to allow amazing but poorly funded teams to flourish a crowd loan system was created. It allowed normal token holders to pool their dot together and lend them to the team. Those tokens were then used to secure a bid in the auction. Of course the token holders were not doing it for free. They were expecting some rewards in return coming from the team behind the project.
-
-https://parachains.info/auctions/polkadot-60-66
-
----v
-
-# Parachain Leases
-
-## Slot Auctions
-
-Tokens were **refunded** after the lease was over
-
-<img style="width: 300px" src="./assets/coretime/rewards.svg"/>
-
-What was the cost?
-
-Notes:
-And now the most interesting bit after the lease was over the funds were returned to the original owners. Wait?! So what was the cost in that case if they just got them back? Was it free?
-
----v
-
-# Parachain Leases
-
-## Issues
-
-Why is Polkadot deprecating slot auctions and leases?
-
-Notes:
-Today things are changing but to understand why let’s look at some of the pain points of the original system.
-
----v
-
-# Parachain Leases
-
-## Issues
-
-- Most parachains didn't fully fill up their blocks (wasted blockspace)
-- ...
-- ...
-- ...
-- ...
-
-Notes:
-Leases were very inflexible and in reality not many blockchains needed as much as a huge block every 6s. There was literally too much throughput for most use cases! But you still had to purchase the whole thing giving you blocks every 6s so the rest was waste
-
----v
-
-# Parachain Leases
-
-## Issues
-
-- Most parachains didn't fully fill up their blocks (wasted blockspace)
-- Very long commitments
-- ...
-- ...
-- ...
-
-Notes:
-Not only the throughput was massive but the duration of the commitment was very long so small teams couldn’t really compete for slots as teams of erring longer commitments had priority
-
----v
-
-# Parachain Leases
-
-## Issues
-
-- Most parachains didn't fully fill up their blocks (wasted blockspace)
-- Very long commitments
-- Very large DOT amounts were needed to secure slots
-- ...
-- ...
-
-Notes:
-As mentioned before the amounts of tokens needed were huge. That is a huge responsibility and pressure for a few devs that just
-want to build something cool without too much friction. Bidding with millions of dollars is no joke.
-
----v
-
-# Parachain Leases
-
-## Issues
-
-- Most parachains didn't fully fill up their blocks (wasted blockspace)
-- Very long commitments
-- Very large DOT amounts were needed to secure slots
-- Some parachains overfilled their blocks
-- ...
-
-Notes:
-I mentioned some parachains underfilled their blocks, well some others in fact overfilled them! There were some amazingly successful
-projects that were bottlenecked as single core producing blocks every 6s was not enough for them.
-
----v
-
-# Parachain Leases
-
-## Issues
-
-- Most parachains didn't fully fill up their blocks (wasted blockspace)
-- Very long commitments
-- Very large DOT amounts were needed to secure slots
-- Some parachains overfilled their blocks
-- Lease Auctions and Crowd Loans were huge endeavors causing major overhead
-
-Notes:
-And finally slot auctions were a noticeable burden for the teams. Every two years they had to significantly plan around them to garner support, funds, promise a reward scheme for the crowd loans and figure out strategically how to bid at the auctions.
-
----
-
 # Agile Coretime Mission
 
-- Waste less blockspace
+- Waste less coretime
 - Allow for higher max throughout
 - Lower the barriers of entry
 - Maintain some price predictability
@@ -432,7 +291,7 @@ This allows interested parties to buy some off the auction and sell it off for a
 source it through those brokers. We'll talk about them more soon but region reassignment is just the first step towards coretime programmability. So
 let's now look at interlacing.
 
----v
+---
 
 # Interlacing
 
@@ -550,18 +409,6 @@ Coretime was built with secondary markets in mind. Those would be the interfaces
 Notes:
 
 https://www.regionx.tech/
-
----v
-
-# Secondary Markets
-
-## Current Solutions
-
-<img style="width: 700px" src="./assets/coretime/lastic_land.png"/>
-
-Notes:
-
-https://www.lastic.xyz/
 
 ---v
 
@@ -725,13 +572,13 @@ Projects like Moonbeam and soon Mythical are definitely capable of fully utilizi
 Early projections show that Mythical will need 2-3 cores (although async backing might lower this demand)
 
 Notes:
-Mythical is coming over to Polkadot with a pretty mature fanbase and a few already successful commercial products. And one big reason why the chose Polkadot is because they can build here what they could not in other decentralised chains, because of our superb scalability. They are projected to need 2-3 cores to fully utilize the blockspace. But they are also looking into async backing which might lower this demand.
+Mythical is coming over to Polkadot with a pretty mature fanbase and a few already successful commercial products. And one big reason why the chose Polkadot is because they can build here what they could not in other decentralised chains, because of our superb scalability. They are projected to need 2-3 cores to cover for all transactions.
 
 ---v
 
 # Elastic Scaling
 
-Assume Parachain A is running out of blockspace:
+Assume Parachain A is running out of throughput:
 
 <img style="width: 500px" src="./assets/coretime/elastic_1.svg"/>
 
@@ -744,12 +591,12 @@ Looking at this diagram, even if you don't know about coretime I feel like the a
 
 # Elastic Scaling
 
-With Elastic Scaling Parachain A can purchase more cores and produce blocks on all of them to get more blockspace:
+With Elastic Scaling Parachain A can purchase more cores and produce blocks on all of them to get more throughput:
 
 <img style="width: 500px" src="./assets/coretime/elastic_2_fork.svg"/>
 
 Notes:
-With Elastic Scaling Parachain A can purchase more cores and produce blocks on all of them to get more blockspace. But does anyone see an issue with that? At least based on that diagram.
+With Elastic Scaling Parachain A can purchase more cores and produce blocks on all of them to get more throughput. But does anyone see an issue with that? At least based on that diagram.
 
 ---v
 
@@ -842,7 +689,7 @@ In general we are hoping to migrate from a mundane and inflexible system like th
 <img style="width: 800px" src="./assets/coretime/agile_coretime.png"/>
 
 Notes:
-To a much more free market model where blockspace can be freely allocated, interlaced, exchanged, scaled etc. Giving away the freedom to the users and allowing them to fully utilize the resources of Polkadot.
+To a much more free market model where coretime can be freely allocated, interlaced, exchanged, scaled etc. Giving away the freedom to the users and allowing them to fully utilize the resources of Polkadot.
 
 ---v
 
